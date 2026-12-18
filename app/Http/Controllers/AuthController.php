@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rules\Password;
-use Illuminate\View\View;
 
 class AuthController extends Controller
 {
@@ -18,15 +16,6 @@ class AuthController extends Controller
         }
 
         return view('auth.login', compact('panel'));
-    }
-
-    public function showRegister(): View|\Illuminate\Http\RedirectResponse
-    {
-        if (Auth::guard('customer')->check()) {
-            return redirect()->route('customer.dashboard');
-        }
-
-        return view('auth.register');
     }
 
     public function login(Request $request, string $panel)
@@ -45,24 +34,6 @@ class AuthController extends Controller
         $request->session()->regenerate();
         $request->session()->put('active_panel', $panel);
         return redirect()->route($expectedRole === 1 ? 'admin.dashboard' : 'customer.dashboard');
-    }
-
-    public function register(Request $request)
-    {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'confirmed', Password::defaults()],
-        ]);
-        if (Auth::guard('customer')->check()) {
-            return redirect()->route('customer.dashboard');
-        }
-
-        $user = User::create([...$data, 'role' => 0]);
-        Auth::guard('customer')->login($user);
-        $request->session()->regenerate();
-        $request->session()->put('active_panel', 'customer');
-        return redirect()->route('customer.dashboard');
     }
 
     public function logout(Request $request, string $panel)

@@ -7,16 +7,22 @@ use App\Http\Controllers\IncomingTransactionController;
 use App\Http\Controllers\BankBalanceController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => view('home'))->name('home');
+
+Route::get('/', [AuthController::class, 'showLogin'])->defaults('panel', 'customer')->name('customer.login');
 
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->defaults('panel', 'admin')->name('admin.login');
+
 Route::post('/admin/login', [AuthController::class, 'login'])->defaults('panel', 'admin')->name('admin.login.submit');
+
 Route::post('/admin/logout', [AuthController::class, 'logout'])->defaults('panel', 'admin')->middleware('auth:admin')->name('admin.logout');
+
 Route::get('/customer/login', [AuthController::class, 'showLogin'])->defaults('panel', 'customer')->name('customer.login');
+
 Route::post('/customer/login', [AuthController::class, 'login'])->defaults('panel', 'customer')->name('customer.login.submit');
+
 Route::post('/customer/logout', [AuthController::class, 'logout'])->defaults('panel', 'customer')->middleware('auth:customer')->name('customer.logout');
-Route::get('/customer/register', [AuthController::class, 'showRegister'])->name('customer.register');
-Route::post('/customer/register', [AuthController::class, 'register'])->name('customer.register.submit');
+
+
 Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'role:1'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
     Route::get('/bank-balance', [BankBalanceController::class, 'edit'])->name('bank-balance.edit');
