@@ -3,3 +3,5 @@
 
 .note-value{white-space:pre-wrap}
 .table-actions{display:flex;align-items:center;gap:8px}.table-actions form{margin:0}.button.danger{background:#a52a2a;color:#fff}@media(max-width:700px){.table-actions{flex-direction:column;align-items:stretch}}
+
+.pagination .active{background:var(--green);color:#fff}.pagination .disabled{color:var(--muted);background:#fafbf9}
